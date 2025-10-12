@@ -8,17 +8,17 @@ export function AutoPilotButton() {
   const { isRadioMode, toggleRadioMode } = useRadioModeContext();
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex shadow-2xl" data-autopilot-button>
+    <div className="fixed bottom-6 right-6 z-50 flex shadow-2xl scale-90 sm:scale-100 origin-bottom-right" data-autopilot-button>
       {/* Auto Pilot Button - Left */}
       <button
         onClick={toggleAutoPilot}
         className={`
           relative overflow-hidden
-          px-6 py-4
+          px-3 sm:px-6 py-2 sm:py-4
           rounded-l-2xl
           backdrop-blur-md
           transition-all duration-300 
-          font-semibold text-sm
+          font-semibold text-xs sm:text-sm
           border-2
           group
           ${isAutoPilotMode
@@ -27,8 +27,8 @@ export function AutoPilotButton() {
           }
         `}
       >
-        <div className="relative flex items-center gap-3">
-          <Plane className={`w-5 h-5 transition-all duration-300 ${isAutoPilotMode ? 'rotate-45 text-white' : 'text-purple-300'}`} />
+        <div className="relative flex items-center gap-1 sm:gap-3">
+          <Plane className={`w-4 h-4 sm:w-5 sm:h-5 transition-all duration-300 ${isAutoPilotMode ? 'rotate-45 text-white' : 'text-purple-300'}`} />
           <div className="flex flex-col items-start">
             <span className={`whitespace-nowrap transition-colors ${isAutoPilotMode ? 'text-white' : 'text-purple-200'}`}>
               Auto Pilot: <span className={`font-bold ${isAutoPilotMode ? 'text-white' : 'text-purple-300'}`}>{isAutoPilotMode ? 'On' : 'Off'}</span>
@@ -42,11 +42,11 @@ export function AutoPilotButton() {
         onClick={toggleRadioMode}
         className={`
           relative overflow-hidden
-          px-6 py-4
+          px-3 sm:px-6 py-2 sm:py-4
           rounded-r-2xl
           backdrop-blur-md
           transition-all duration-300 
-          font-semibold text-sm
+          font-semibold text-xs sm:text-sm
           border-2 border-l-0
           group
           ${isRadioMode
@@ -55,8 +55,8 @@ export function AutoPilotButton() {
           }
         `}
       >
-        <div className="relative flex items-center gap-3">
-          <Radio className={`w-5 h-5 transition-all duration-300 ${isRadioMode ? 'animate-pulse text-white' : 'text-orange-300'}`} />
+        <div className="relative flex items-center gap-1 sm:gap-3">
+          <Radio className={`w-4 h-4 sm:w-5 sm:h-5 transition-all duration-300 ${isRadioMode ? 'animate-pulse text-white' : 'text-orange-300'}`} />
           <div className="flex flex-col items-start">
             <span className={`whitespace-nowrap transition-colors ${isRadioMode ? 'text-white' : 'text-orange-200'}`}>
               Radio: <span className={`font-bold ${isRadioMode ? 'text-white' : 'text-orange-300'}`}>{isRadioMode ? 'On' : 'Off'}</span>
