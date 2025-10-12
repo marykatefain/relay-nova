@@ -503,7 +503,7 @@ export const ThreeEarth = forwardRef<ThreeEarthRef, ThreeEarthProps>((props, ref
         const raycaster = new THREE.Raycaster();
         const mouse = new THREE.Vector2();
 
-        // Mouse controls
+        // Mouse and touch controls
         const setManualMode = () => {
           isAutoMode.current = false;
           lastInteraction.current = Date.now();
@@ -785,10 +785,51 @@ export const ThreeEarth = forwardRef<ThreeEarthRef, ThreeEarthProps>((props, ref
         mouseUpHandlerRef.current = onMouseUp;
         mouseClickHandlerRef.current = onMouseClick;
 
+        // Mouse event listeners
         renderer.domElement.addEventListener('mousedown', mouseDownHandlerRef.current);
         renderer.domElement.addEventListener('mousemove', mouseMoveHandlerRef.current);
         renderer.domElement.addEventListener('mouseup', mouseUpHandlerRef.current);
         renderer.domElement.addEventListener('click', mouseClickHandlerRef.current);
+
+        // Touch event listeners for mobile devices
+        renderer.domElement.addEventListener('touchstart', (event) => {
+          if (event.touches.length === 1) {
+            event.preventDefault();
+            const touch = event.touches[0];
+            onMouseDown({
+              clientX: touch.clientX,
+              clientY: touch.clientY,
+              preventDefault: () => event.preventDefault()
+            } as unknown as MouseEvent);
+          }
+        }, { passive: false });
+
+        renderer.domElement.addEventListener('touchmove', (event) => {
+          if (event.touches.length === 1 && isMouseDown.current) {
+            event.preventDefault();
+            const touch = event.touches[0];
+            onMouseMove({
+              clientX: touch.clientX,
+              clientY: touch.clientY,
+              preventDefault: () => event.preventDefault()
+            } as unknown as MouseEvent);
+          }
+        }, { passive: false });
+
+        renderer.domElement.addEventListener('touchend', (event) => {
+          event.preventDefault();
+          onMouseUp();
+
+          // If this was a tap without drag, trigger click handler
+          if (!isDragging.current) {
+            const lastTouch = event.changedTouches[0];
+            onMouseClick({
+              clientX: lastTouch.clientX,
+              clientY: lastTouch.clientY,
+              preventDefault: () => event.preventDefault()
+            } as unknown as MouseEvent);
+          }
+        }, { passive: false });
 
         // Store the wheel event handler and attach to document
         wheelEventHandlerRef.current = onWheel;
@@ -922,6 +963,11 @@ export const ThreeEarth = forwardRef<ThreeEarthRef, ThreeEarthProps>((props, ref
         if (mouseClickHandlerRef.current) {
           element.removeEventListener('click', mouseClickHandlerRef.current);
         }
+
+        // Remove touch event listeners
+        element.removeEventListener('touchstart', () => { });
+        element.removeEventListener('touchmove', () => { });
+        element.removeEventListener('touchend', () => { });
       }
 
       // Remove document wheel event
