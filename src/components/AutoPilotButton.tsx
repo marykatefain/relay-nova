@@ -8,11 +8,12 @@ export function AutoPilotButton() {
   const { isRadioMode, toggleRadioMode } = useRadioModeContext();
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex shadow-2xl scale-90 sm:scale-100 origin-bottom-right" data-autopilot-button>
+    <div className="fixed bottom-6 right-6 left-6 sm:left-auto z-50 flex w-auto shadow-2xl scale-95 sm:scale-100 origin-bottom" data-autopilot-button>
       {/* Auto Pilot Button - Left */}
       <button
         onClick={toggleAutoPilot}
         className={`
+          flex-1
           relative overflow-hidden
           px-3 sm:px-6 py-2 sm:py-4
           rounded-l-2xl
@@ -41,6 +42,7 @@ export function AutoPilotButton() {
       <button
         onClick={toggleRadioMode}
         className={`
+          flex-1
           relative overflow-hidden
           px-3 sm:px-6 py-2 sm:py-4
           rounded-r-2xl
