@@ -126,7 +126,7 @@ export function RadioStatusPanel({ side, relay }: RadioStatusPanelProps) {
 		const baseClasses = 'absolute bg-black/95 backdrop-blur-sm border border-white/20 text-white transition-all duration-300 z-[99998] pointer-events-auto flex flex-col overflow-hidden';
 
 		if (side === 'bottom') {
-			return `${baseClasses} bottom-8 left-4 right-4 h-[120px] rounded-2xl border-2`;
+			return `${baseClasses} bottom-20 sm:bottom-8 left-4 right-4 h-[80px] sm:h-[120px] rounded-2xl border-2`;
 		} else {
 			// Position the radio panel at a fixed position below the relay panel
 			// Relay panel starts at top-24 (6rem) and has height of 70vh
@@ -211,11 +211,11 @@ export function RadioStatusPanel({ side, relay }: RadioStatusPanelProps) {
 	return (
 		<div className={getPanelClasses()}>
 			{/* Minimal Radio Status - just icon and text */}
-			<div className="flex-1 p-4 flex items-center justify-center">
+			<div className="flex-1 p-2 sm:p-4 flex items-center justify-center">
 				<div className="flex items-center justify-between w-full">
 					<div className="flex items-center gap-3">
 						{renderStatusIcon()}
-						<div className="text-lg font-semibold text-white">
+						<div className="text-base sm:text-lg font-semibold text-white">
 							{renderStatusText()}
 						</div>
 					</div>

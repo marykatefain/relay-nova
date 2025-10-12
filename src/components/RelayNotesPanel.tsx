@@ -153,10 +153,10 @@ export const RelayNotesPanel = forwardRef<HTMLDivElement, RelayNotesPanelProps>(
       const baseClasses = 'absolute bg-black/95 backdrop-blur-sm border border-white/20 text-white transition-all duration-300 z-[99999] pointer-events-auto flex flex-col overflow-hidden';
 
       if (side === 'bottom') {
-        return `${baseClasses} bottom-8 left-4 right-4 h-[70vh] rounded-2xl border-2`;
+        return `${baseClasses} top-24 sm:top-auto sm:bottom-8 left-4 right-4 h-[60vh] sm:h-[70vh] rounded-2xl border-2`;
       } else {
         // Position user panels right next to relay panels
-        return `${baseClasses} top-24 bottom-8 w-[380px] max-w-[35vw] h-[70vh] rounded-2xl border-2 ${isUserPanel ? (side === 'right' ? 'left-[404px]' : 'right-[404px]') : (side === 'right' ? 'right-4' : 'left-4')
+        return `${baseClasses} top-24 bottom-20 sm:bottom-8 w-[380px] max-w-[90vw] sm:max-w-[35vw] h-[65vh] sm:h-[70vh] rounded-2xl border-2 ${isUserPanel ? (side === 'right' ? 'left-[404px]' : 'right-[404px]') : (side === 'right' ? 'right-4' : 'left-4')
           }`;
       }
     };
