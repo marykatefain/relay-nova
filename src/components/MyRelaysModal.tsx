@@ -145,7 +145,7 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
         onClose();
       }
     }}>
-      <DialogContent className="max-w-4xl max-h-[90vh] w-[92vw] sm:w-auto bg-gray-900/95 backdrop-blur-md border border-white/10 p-3 sm:p-6">
+      <DialogContent className="max-w-4xl h-[85vh] sm:h-auto max-h-[90vh] w-[92vw] sm:w-auto bg-gray-900/95 backdrop-blur-md border border-white/10 p-3 sm:p-6">
         <DialogHeader>
           <DialogTitle className="text-white flex items-center gap-2">
             <Network className="w-5 h-5 text-orange-400" />
@@ -155,7 +155,7 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
 
         {/* Tabs for switching between My Relays and All Relays */}
         <Tabs defaultValue="my-relays" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 bg-white/5 border border-white/10 mb-2 sm:mb-4">
+          <TabsList className="grid w-full grid-cols-2 bg-white/5 border border-white/10 mb-3">
             <TabsTrigger value="my-relays" className="data-[state=active]:bg-white/10 data-[state=active]:text-white data-[state=inactive]:text-gray-300 text-xs sm:text-base py-2 px-1 sm:px-3">
               Relays ({relays?.length || 0})
             </TabsTrigger>
@@ -165,7 +165,7 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
           </TabsList>
 
           {/* My Relays Tab */}
-          <TabsContent value="my-relays" className="mt-2 sm:mt-4 space-y-3 sm:space-y-4">
+          <TabsContent value="my-relays" className="space-y-3 sm:space-y-4 h-[60vh] sm:h-auto overflow-auto">
             {/* Add New Relay Section */}
             <div className="flex gap-2 p-3 bg-white/5 rounded-lg border border-white/10">
               <Input
@@ -206,7 +206,7 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
                 ))}
               </div>
             ) : relays && relays.length > 0 ? (
-              <div className="space-y-2 sm:space-y-3 max-h-[50vh] overflow-y-auto px-1 sm:px-0">
+              <div className="space-y-2 sm:space-y-3 overflow-y-auto px-1 sm:px-0 flex-1">
                 {relays.map((relay, index) => (
                   <div key={index} className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
                     <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -274,17 +274,17 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
           </TabsContent>
 
           {/* All Relays Tab */}
-          <TabsContent value="all-relays" className="mt-2">
-            <ScrollArea className="h-[60vh] max-h-[calc(75vh-120px)]">
+          <TabsContent value="all-relays" className="h-[60vh] sm:h-auto overflow-auto">
+            <div className="mt-2 space-y-3">
               {isLoadingAllRelays ? (
                 <div className="flex items-center justify-center h-32">
                   <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin mr-3"></div>
                   <span className="text-gray-300">Loading relay data...</span>
                 </div>
               ) : (
-                <div className="space-y-4 sm:space-y-6 px-1 sm:px-3">
+                <div className="space-y-3 px-1 sm:px-3">
                   {/* Summary Statistics */}
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 p-2 sm:p-4 border border-white/20 rounded-lg bg-white/5">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 p-2 sm:p-4 border border-white/20 rounded-lg bg-white/5 mt-1">
                     <div className="text-center p-1">
                       <div className="text-xl sm:text-2xl font-bold text-blue-400">{allRelays?.length || 0}</div>
                       <div className="text-xs sm:text-sm text-gray-300">Total Relays</div>
@@ -398,7 +398,7 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
                   </div>
                 </div>
               )}
-            </ScrollArea>
+            </div>
           </TabsContent>
         </Tabs>
 
