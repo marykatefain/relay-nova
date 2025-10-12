@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from '@/components/ui/dialog';
 import { useUserRelaysContext } from '@/contexts/UserRelaysContext';
-import { Server, Network, X, Trash2, Loader2, Plus, AlertTriangle } from 'lucide-react';
+import { Server, Network, X, Trash2, Loader2, Plus, AlertTriangle, X as CloseIcon } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -145,7 +145,11 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
         onClose();
       }
     }}>
-      <DialogContent className="max-w-4xl h-[85vh] sm:h-auto max-h-[90vh] w-[92vw] sm:w-auto bg-gray-900/95 backdrop-blur-md border border-white/10 p-3 sm:p-6">
+      <DialogContent className="max-w-4xl h-auto max-h-[85vh] w-[92vw] sm:w-auto bg-gray-900/95 backdrop-blur-md border border-white/10 p-3 sm:p-6">
+        <DialogClose className="absolute right-3 top-3 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none disabled:pointer-events-none text-white/70 hover:text-white bg-white/10 p-1 hover:bg-white/20">
+          <CloseIcon className="h-4 w-4" />
+          <span className="sr-only">Close</span>
+        </DialogClose>
         <DialogHeader>
           <DialogTitle className="text-white flex items-center gap-2">
             <Network className="w-5 h-5 text-orange-400" />
@@ -165,7 +169,7 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
           </TabsList>
 
           {/* My Relays Tab */}
-          <TabsContent value="my-relays" className="space-y-3 sm:space-y-4 h-[60vh] sm:h-auto overflow-auto">
+          <TabsContent value="my-relays" className="space-y-3 sm:space-y-4 max-h-[60vh] overflow-auto">
             {/* Add New Relay Section */}
             <div className="flex gap-2 p-3 bg-white/5 rounded-lg border border-white/10">
               <Input
@@ -274,7 +278,7 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
           </TabsContent>
 
           {/* All Relays Tab */}
-          <TabsContent value="all-relays" className="h-[60vh] sm:h-auto overflow-auto">
+          <TabsContent value="all-relays" className="max-h-[60vh] overflow-auto">
             <div className="mt-2 space-y-3">
               {isLoadingAllRelays ? (
                 <div className="flex items-center justify-center h-32">
