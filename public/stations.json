@@ -2424,6 +2424,230 @@
 				"tags": "hip hop,r&b,soul,urban",
 				"language": "english",
 				"bitrate": 32
+			},
+			{
+				"name": "101.5 WYNK",
+				"url": "https://stream.revma.ihrhls.com/zc1021",
+				"tags": "country",
+				"language": "english",
+				"bitrate": 0
+			},
+			{
+				"name": "101.7 The Bull",
+				"url": "https://stream.revma.ihrhls.com/zc6586",
+				"tags": "country",
+				"language": "english",
+				"bitrate": 0
+			},
+			{
+				"name": "104.9 Max Country",
+				"url": "https://ais-sa1.streamon.fm/7246_48k.aac",
+				"tags": "country",
+				"language": "english",
+				"bitrate": 48
+			},
+			{
+				"name": "105.3 WJEN Cat Country",
+				"url": "https://ais-sa1.streamon.fm/7823_96k.aac",
+				"tags": "bluegrass,country,modern country",
+				"language": "english",
+				"bitrate": 96
+			},
+			{
+				"name": "99.9 Gator Country",
+				"url": "https://playerservices.streamtheworld.com/api/livestream-redirect/WGNEAAC.aac",
+				"tags": "country",
+				"language": "english",
+				"bitrate": 64
+			},
+			{
+				"name": "America's Country",
+				"url": "https://ais-sa2.cdnstream1.com/1976_128.mp3",
+				"tags": "2000's country,90's country,america's country,classic country,country,country music,hot country hits,three decades of country",
+				"language": "english",
+				"bitrate": 128
+			},
+			{
+				"name": "CC - Classical Americana",
+				"url": "https://playerservices.streamtheworld.com/api/livestream-redirect/CC5_S01AAC_96.aac",
+				"tags": "americana,classical,classical california",
+				"language": "english",
+				"bitrate": 96
+			},
+			{
+				"name": "GBH (WGBH) 87.9",
+				"url": "https://wgbh-live.streamguys1.com/wgbh.mp3",
+				"tags": "classical,music,news,talk",
+				"language": "english",
+				"bitrate": 96
+			},
+			{
+				"name": "GBH (WGBH) 89.7",
+				"url": "https://wgbh-live.streamguys1.com/wgbh.mp3",
+				"tags": "classical,music,news,talk",
+				"language": "english",
+				"bitrate": 96
+			},
+			{
+				"name": "Heartland Bluegrass Gospel",
+				"url": "https://us2.maindigitalstream.com/ssl/7739",
+				"tags": "",
+				"language": "",
+				"bitrate": 128
+			},
+			{
+				"name": "High Entropy Radio",
+				"url": "https://icecast.highentropy.stream/radio.mp3",
+				"tags": "eclectic seasonal talk otr ska ebm",
+				"language": "",
+				"bitrate": 128
+			},
+			{
+				"name": "HPR4 Bluegrass Gospel",
+				"url": "https://us2.maindigitalstream.com/ssl/7739",
+				"tags": "country",
+				"language": "",
+				"bitrate": 128
+			},
+			{
+				"name": "I Hate Free Speech Radio",
+				"url": "https://s22.myradiostream.com/15152/listen.mp3",
+				"tags": "bizzare,comedy,experimental,freeform,metal,punk,rock,rockabilly,satire,talk,unconventional",
+				"language": "",
+				"bitrate": 128
+			},
+			{
+				"name": "Infowars",
+				"url": "http://stream-mp3.infowars.com/",
+				"tags": "conservative talk,intelligent speech,international news,news,news talk,political talk,talk,talk & speech,talk radio,talk show,world news",
+				"language": "american english,english",
+				"bitrate": 64
+			},
+			{
+				"name": "Infowars",
+				"url": "http://stream-mp3.infowars.com/",
+				"tags": "",
+				"language": "",
+				"bitrate": 64
+			},
+			{
+				"name": "Infowars",
+				"url": "http://stream-mp3.infowars.com/",
+				"tags": "conspiracies,conspiracy theories,information,news,survivalism,talk",
+				"language": "english",
+				"bitrate": 64
+			},
+			{
+				"name": "Infowars - Alex Jones [Talk Stream Live]",
+				"url": "http://streams1.infowars.com/alexjonesshow",
+				"tags": "news,politic,talk",
+				"language": "english,englsh",
+				"bitrate": 32
+			},
+			{
+				"name": "KCMP Minnesota Public Radio \"Radio Heartland\" Stream - Northfield, MN",
+				"url": "http://radioheartland.stream.publicradio.org/radioheartland.mp3",
+				"tags": "americana,minneapolis,minnesota public radio,northfield,public radio,roots,st. paul",
+				"language": "english",
+				"bitrate": 128
+			},
+			{
+				"name": "KWMU1",
+				"url": "https://kwmu1-ice.streamguys1.com/kwmu1.m3u",
+				"tags": "local news,news talk,world news",
+				"language": "",
+				"bitrate": 64
+			},
+			{
+				"name": "KXWT 91.3 \"West Texas Public Radio\" Odessa, TX",
+				"url": "http://marfapr-ice.streamguys1.com/kxwt",
+				"tags": "npr,odessa,pri,public radio",
+				"language": "english",
+				"bitrate": 192
+			},
+			{
+				"name": "La Raza 97.9 FM (Solo Idolos y Música de Calidad )",
+				"url": "https://liveaudio.lamusica.com/LA_KLAX_icy",
+				"tags": "banda,entretenimiento,grupera,mex,musica,música en español,regional mexican",
+				"language": "spanish",
+				"bitrate": 128
+			},
+			{
+				"name": "NOAA Weather Radio - Dallas, Texas (KEC56)",
+				"url": "https://wxradio.org/TX-Dallas-KEC56",
+				"tags": "local weather",
+				"language": "english",
+				"bitrate": 32
+			},
+			{
+				"name": "NOAA Weather Radio Station KEC55 (Fort Worth, Texas) Stream Provided By MatthewSmithYT",
+				"url": "https://wxradio.org/TX-FortWorth-KEC55-alt1",
+				"tags": "",
+				"language": "",
+				"bitrate": 0
+			},
+			{
+				"name": "NOAA Weather Radio Station KEC55 (Fort Worth, Texas) Stream Provided By MatthewSmithYT",
+				"url": "https://wxradio.org/TX-FortWorth-KEC55-alt1",
+				"tags": "",
+				"language": "",
+				"bitrate": 0
+			},
+			{
+				"name": "Radio Free Texas",
+				"url": "https://server10.reliastream.com/proxy/damiller?mp=/stream",
+				"tags": "americana,country",
+				"language": "",
+				"bitrate": 128
+			},
+			{
+				"name": "Radio Heartland",
+				"url": "https://radioheartland.stream.publicradio.org/radioheartland.aac",
+				"tags": "alternative",
+				"language": "english",
+				"bitrate": 47
+			},
+			{
+				"name": "Radio Paradise Main Mix 320k AAC",
+				"url": "https://stream.radioparadise.com/ti-main-320",
+				"tags": "california,eclectic,free,internet,non-commercial,paradise,radio",
+				"language": "",
+				"bitrate": 320
+			},
+			{
+				"name": "Shotgun Radio 97-1",
+				"url": "https://ice23.securenetsystems.net/SHOTGUN971",
+				"tags": "americana,classic country,outlaw country,southern rock,texas country",
+				"language": "english",
+				"bitrate": 64
+			},
+			{
+				"name": "Shotgun Radio 97-1",
+				"url": "https://ice23.securenetsystems.net/SHOTGUN971",
+				"tags": "",
+				"language": "english",
+				"bitrate": 64
+			},
+			{
+				"name": "Talk Radio 1190",
+				"url": "https://stream.revma.ihrhls.com/zc4276",
+				"tags": "talk",
+				"language": "english",
+				"bitrate": 0
+			},
+			{
+				"name": "WCPT 820 Heartland Signal Progresive Talk, Willow Springs IL",
+				"url": "https://26183.live.streamtheworld.com/WCPTAM.mp3",
+				"tags": "chicago,illinois,progressive talk,talk,willow spings",
+				"language": "",
+				"bitrate": 64
+			},
+			{
+				"name": "WorkoutTime",
+				"url": "https://stream.zeno.fm/60pg6mi67hytv",
+				"tags": "fitness,workout",
+				"language": "english",
+				"bitrate": 0
 			}
 		]
 	},
