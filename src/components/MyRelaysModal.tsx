@@ -208,14 +208,14 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
             ) : relays && relays.length > 0 ? (
               <div className="space-y-3 max-h-[50vh] overflow-y-auto">
                 {relays.map((relay, index) => (
-                  <div key={index} className="flex items-center justify-between p-3 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+                  <div key={index} className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       <Server className="w-4 h-4 text-purple-400 flex-shrink-0" />
                       <span className="text-white/80 text-sm font-mono truncate">
                         {relay.url}
                       </span>
                     </div>
-                    <div className="flex items-center gap-2 flex-shrink-0">
+                    <div className="flex items-center gap-2 flex-shrink-0 mt-2 sm:mt-0 ml-6 sm:ml-0">
                       {/* Toggleable Read Badge */}
                       <button
                         type="button"
@@ -321,11 +321,11 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
                               return (
                                 <div
                                   key={`${relay.url}-${index}`}
-                                  className="flex items-center justify-between p-3 border border-white/10 rounded bg-white/5 hover:bg-white/10 transition-colors"
+                                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 border border-white/10 rounded bg-white/5 hover:bg-white/10 transition-colors"
                                 >
                                   <div className="flex-1 min-w-0">
                                     <div className="flex items-center gap-2">
-                                      <Globe className="w-4 h-4 text-blue-400" />
+                                      <Globe className="w-4 h-4 text-blue-400 flex-shrink-0" />
                                       <div className="font-mono text-sm truncate text-gray-200">
                                         {relay.url.startsWith('wss://') ? relay.url : `wss://${relay.url}`}
                                       </div>
@@ -338,27 +338,33 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
                                     )}
                                   </div>
 
-                                  {/* Quick Connect Button - Opens Relay Viewer Panel */}
-                                  <Button
-                                    type="button"
-                                    variant="outline"
-                                    size="sm"
-                                    onClick={() => {
-                                      // Close modal and open relay viewer panel
-                                      onClose();
-                                      // Dispatch event to open relay panel
-                                      window.dispatchEvent(new CustomEvent('openRelayPanel', {
-                                        detail: { relayUrl: relay.url }
-                                      }));
-                                    }}
-                                    className="ml-4 bg-blue-500/20 text-blue-300 border-blue-500/30 hover:bg-blue-500/30"
-                                    title="Open relay viewer"
-                                  >
-                                    <Globe className="w-3 h-3" />
-                                  </Button>
+                                  <div className="flex items-center gap-2 mt-2 sm:mt-0 ml-6 sm:ml-0">
+                                    {/* Location info - Hidden on small screens */}
+                                    <div className="hidden sm:block text-right text-xs text-gray-400 mr-2">
+                                      <div>{Math.abs(relay.lat).toFixed(2)}°{relay.lat >= 0 ? 'N' : 'S'}</div>
+                                      <div>{Math.abs(relay.lng).toFixed(2)}°{relay.lng >= 0 ? 'E' : 'W'}</div>
+                                    </div>
 
-                                  {/* Add/Remove Relay Button */}
-                                  <div className="ml-2">
+                                    {/* Quick Connect Button - Opens Relay Viewer Panel */}
+                                    <Button
+                                      type="button"
+                                      variant="outline"
+                                      size="sm"
+                                      onClick={() => {
+                                        // Close modal and open relay viewer panel
+                                        onClose();
+                                        // Dispatch event to open relay panel
+                                        window.dispatchEvent(new CustomEvent('openRelayPanel', {
+                                          detail: { relayUrl: relay.url }
+                                        }));
+                                      }}
+                                      className="bg-blue-500/20 text-blue-300 border-blue-500/30 hover:bg-blue-500/30"
+                                      title="Open relay viewer"
+                                    >
+                                      <Globe className="w-3 h-3" />
+                                    </Button>
+
+                                    {/* Add/Remove Relay Button */}
                                     <Button
                                       type="button"
                                       variant="ghost"
@@ -379,11 +385,6 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
                                     >
                                       {isInUserList ? 'Remove' : 'Add'}
                                     </Button>
-                                  </div>
-
-                                  <div className="text-right text-xs text-gray-400 ml-4">
-                                    <div>{Math.abs(relay.lat).toFixed(2)}°{relay.lat >= 0 ? 'N' : 'S'}</div>
-                                    <div>{Math.abs(relay.lng).toFixed(2)}°{relay.lng >= 0 ? 'E' : 'W'}</div>
                                   </div>
                                 </div>
                               );
