@@ -36,7 +36,7 @@ export function AccountSwitcher({ onAddAccountClick }: AccountSwitcherProps) {
             <AvatarImage src={currentUser.metadata.picture} alt={getDisplayName(currentUser)} />
             <AvatarFallback>{getDisplayName(currentUser).charAt(0)}</AvatarFallback>
           </Avatar>
-          <span className="font-medium">{getDisplayName(currentUser)}</span>
+          <span className="font-medium hidden sm:inline">{getDisplayName(currentUser)}</span>
           <ChevronDown className='w-4 h-4' />
         </button>
       </DropdownMenuTrigger>

@@ -18,9 +18,9 @@ export function MyRelaysButton() {
         onClick={() => setIsModalOpen(true)}
         className="text-white border-white/20 hover:text-white hover:bg-white/10 hover:border-white/30 transition-all duration-200"
       >
-        <Server className="w-4 h-4 mr-2" />
-        Relays
-        <ChevronDown className="w-4 h-4 ml-2" />
+        <Server className="w-4 h-4 mr-0 sm:mr-2" />
+        <span className="hidden sm:inline">Relays</span>
+        <ChevronDown className="w-4 h-4 ml-0 sm:ml-2" />
       </Button>
 
       <MyRelaysModal
