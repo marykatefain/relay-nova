@@ -145,7 +145,7 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
         onClose();
       }
     }}>
-      <DialogContent className="max-w-4xl max-h-[80vh] bg-gray-900/95 backdrop-blur-md border border-white/10">
+      <DialogContent className="max-w-4xl max-h-[90vh] w-[92vw] sm:w-auto bg-gray-900/95 backdrop-blur-md border border-white/10 p-3 sm:p-6">
         <DialogHeader>
           <DialogTitle className="text-white flex items-center gap-2">
             <Network className="w-5 h-5 text-orange-400" />
@@ -155,17 +155,17 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
 
         {/* Tabs for switching between My Relays and All Relays */}
         <Tabs defaultValue="my-relays" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 bg-white/5 border border-white/10">
-            <TabsTrigger value="my-relays" className="data-[state=active]:bg-white/10 data-[state=active]:text-white data-[state=inactive]:text-gray-300">
+          <TabsList className="grid w-full grid-cols-2 bg-white/5 border border-white/10 mb-2 sm:mb-4">
+            <TabsTrigger value="my-relays" className="data-[state=active]:bg-white/10 data-[state=active]:text-white data-[state=inactive]:text-gray-300 text-xs sm:text-base py-2 px-1 sm:px-3">
               Relays ({relays?.length || 0})
             </TabsTrigger>
-            <TabsTrigger value="all-relays" className="data-[state=active]:bg-white/10 data-[state=active]:text-white data-[state=inactive]:text-gray-300">
+            <TabsTrigger value="all-relays" className="data-[state=active]:bg-white/10 data-[state=active]:text-white data-[state=inactive]:text-gray-300 text-xs sm:text-base py-2 px-1 sm:px-3">
               All Relays ({allRelays?.length || 0})
             </TabsTrigger>
           </TabsList>
 
           {/* My Relays Tab */}
-          <TabsContent value="my-relays" className="mt-4 space-y-4">
+          <TabsContent value="my-relays" className="mt-2 sm:mt-4 space-y-3 sm:space-y-4">
             {/* Add New Relay Section */}
             <div className="flex gap-2 p-3 bg-white/5 rounded-lg border border-white/10">
               <Input
@@ -206,7 +206,7 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
                 ))}
               </div>
             ) : relays && relays.length > 0 ? (
-              <div className="space-y-3 max-h-[50vh] overflow-y-auto">
+              <div className="space-y-2 sm:space-y-3 max-h-[50vh] overflow-y-auto px-1 sm:px-0">
                 {relays.map((relay, index) => (
                   <div key={index} className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
                     <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -274,42 +274,42 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
           </TabsContent>
 
           {/* All Relays Tab */}
-          <TabsContent value="all-relays" className="mt-4">
-            <ScrollArea className="h-[60vh] pr-4">
+          <TabsContent value="all-relays" className="mt-2">
+            <ScrollArea className="h-[60vh] max-h-[calc(75vh-120px)]">
               {isLoadingAllRelays ? (
                 <div className="flex items-center justify-center h-32">
                   <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin mr-3"></div>
                   <span className="text-gray-300">Loading relay data...</span>
                 </div>
               ) : (
-                <div className="space-y-6">
+                <div className="space-y-4 sm:space-y-6 px-1 sm:px-3">
                   {/* Summary Statistics */}
-                  <div className="grid grid-cols-3 gap-4 p-4 border border-white/20 rounded-lg bg-white/5">
-                    <div className="text-center">
-                      <div className="text-2xl font-bold text-blue-400">{allRelays?.length || 0}</div>
-                      <div className="text-sm text-gray-300">Total Relays</div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-3 p-2 sm:p-4 border border-white/20 rounded-lg bg-white/5">
+                    <div className="text-center p-1">
+                      <div className="text-xl sm:text-2xl font-bold text-blue-400">{allRelays?.length || 0}</div>
+                      <div className="text-xs sm:text-sm text-gray-300">Total Relays</div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-2xl font-bold text-green-400">{totalCountries}</div>
-                      <div className="text-sm text-gray-300">Countries</div>
+                    <div className="text-center p-1">
+                      <div className="text-xl sm:text-2xl font-bold text-green-400">{totalCountries}</div>
+                      <div className="text-xs sm:text-sm text-gray-300">Countries</div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-2xl font-bold text-purple-400">{relays?.length || 0}</div>
-                      <div className="text-sm text-gray-300">In My List</div>
+                    <div className="text-center col-span-2 sm:col-span-1 mt-2 sm:mt-0 p-1">
+                      <div className="text-xl sm:text-2xl font-bold text-purple-400">{relays?.length || 0}</div>
+                      <div className="text-xs sm:text-sm text-gray-300">In My List</div>
                     </div>
                   </div>
 
                   {/* Relays by Country */}
-                  <div className="space-y-4">
-                    <h3 className="text-lg font-semibold mb-4 text-white">Relays by Location</h3>
+                  <div className="space-y-3 sm:space-y-4">
+                    <h3 className="text-sm sm:text-lg font-semibold mb-2 sm:mb-4 text-white">Relays by Location</h3>
                     {Object.entries(groupedRelays)
                       .sort(([, a], [, b]) => b.length - a.length)
                       .map(([country, countryRelays]) => (
-                        <div key={country} className="border border-white/20 rounded-lg p-4 bg-white/5">
-                          <div className="flex items-center gap-2 mb-3">
+                        <div key={country} className="border border-white/20 rounded-lg p-2 sm:p-4 bg-white/5 overflow-hidden">
+                          <div className="flex flex-wrap items-center gap-1 sm:gap-2 mb-2 sm:mb-3">
                             <Globe className="w-4 h-4 text-blue-400" />
-                            <h4 className="font-semibold text-white">{country}</h4>
-                            <Badge variant="outline" className="ml-auto text-gray-200 border-gray-500 bg-white/5">
+                            <h4 className="font-semibold text-white text-sm sm:text-base">{country}</h4>
+                            <Badge variant="outline" className="ml-auto text-gray-200 border-gray-500 bg-white/5 whitespace-nowrap text-xs">
                               {countryRelays.length} relay{countryRelays.length !== 1 ? 's' : ''}
                             </Badge>
                           </div>
@@ -321,30 +321,31 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
                               return (
                                 <div
                                   key={`${relay.url}-${index}`}
-                                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 border border-white/10 rounded bg-white/5 hover:bg-white/10 transition-colors"
+                                  className="flex flex-col p-2 sm:p-3 border border-white/10 rounded bg-white/5 hover:bg-white/10 transition-colors overflow-hidden"
                                 >
                                   <div className="flex-1 min-w-0">
-                                    <div className="flex items-center gap-2">
+                                    <div className="flex items-center gap-1 sm:gap-2">
                                       <Globe className="w-4 h-4 text-blue-400 flex-shrink-0" />
-                                      <div className="font-mono text-sm truncate text-gray-200">
+                                      <div className="font-mono text-xs sm:text-sm truncate text-gray-200 max-w-[75vw] sm:max-w-full">
                                         {relay.url.startsWith('wss://') ? relay.url : `wss://${relay.url}`}
                                       </div>
                                     </div>
-                                    {relay.city && (
-                                      <div className="flex items-center gap-1 text-xs text-gray-400 mt-1 ml-6">
-                                        <MapPin className="w-3 h-3" />
-                                        {relay.city}
+                                    <div className="flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-1 mt-1 ml-4 sm:ml-6">
+                                      {relay.city && (
+                                        <div className="flex items-center gap-1 text-[10px] sm:text-xs text-gray-400">
+                                          <MapPin className="w-3 h-3" />
+                                          {relay.city}
+                                        </div>
+                                      )}
+                                      {/* Location coordinates - visible on all screens now */}
+                                      <div className="flex items-center gap-1 sm:gap-2 text-[10px] sm:text-xs text-gray-400">
+                                        <span>{Math.abs(relay.lat).toFixed(2)}°{relay.lat >= 0 ? 'N' : 'S'}</span>
+                                        <span>{Math.abs(relay.lng).toFixed(2)}°{relay.lng >= 0 ? 'E' : 'W'}</span>
                                       </div>
-                                    )}
+                                    </div>
                                   </div>
 
-                                  <div className="flex items-center gap-2 mt-2 sm:mt-0 ml-6 sm:ml-0">
-                                    {/* Location info - Hidden on small screens */}
-                                    <div className="hidden sm:block text-right text-xs text-gray-400 mr-2">
-                                      <div>{Math.abs(relay.lat).toFixed(2)}°{relay.lat >= 0 ? 'N' : 'S'}</div>
-                                      <div>{Math.abs(relay.lng).toFixed(2)}°{relay.lng >= 0 ? 'E' : 'W'}</div>
-                                    </div>
-
+                                  <div className="flex items-center gap-1 sm:gap-2 mt-2 sm:mt-3 justify-end flex-wrap">
                                     {/* Quick Connect Button - Opens Relay Viewer Panel */}
                                     <Button
                                       type="button"
@@ -358,10 +359,11 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
                                           detail: { relayUrl: relay.url }
                                         }));
                                       }}
-                                      className="bg-blue-500/20 text-blue-300 border-blue-500/30 hover:bg-blue-500/30"
+                                      className="bg-blue-500/20 text-blue-300 border-blue-500/30 hover:bg-blue-500/30 h-7 sm:h-8 px-1 sm:px-3 text-xs sm:text-sm"
                                       title="Open relay viewer"
                                     >
                                       <Globe className="w-3 h-3" />
+                                      <span className="ml-1 hidden sm:inline">View</span>
                                     </Button>
 
                                     {/* Add/Remove Relay Button */}
@@ -378,7 +380,7 @@ export function MyRelaysModal({ isOpen, onClose }: MyRelaysModalProps) {
                                         }
                                       }}
                                       disabled={isAnyOperationPending}
-                                      className={`h-8 px-3 text-xs whitespace-nowrap ${isInUserList
+                                      className={`h-7 sm:h-8 px-1 sm:px-3 text-xs ${isInUserList
                                         ? 'text-red-400 hover:text-red-300 hover:bg-red-500/10 border border-red-500/20'
                                         : 'text-green-400 hover:text-green-300 hover:bg-green-500/10 border border-green-500/20'
                                         }`}
