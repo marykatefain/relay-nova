@@ -1,8 +1,8 @@
-# Relay Nova
+# Relay Nova [![Edit with Shakespeare](https://user-content.gitlab-static.net/dc700236142edffa7bc9a36aae2802eb0d10433f/68747470733a2f2f616374322e7368616b657370656172652e746f2f62616467652e737667)](https://shakespeare.diy/clone?url=https%3A%2F%2Fgithub.com%2Fsamthomson%2Frelay-nova.git)
 
 A Nostr client with integrated radio and global relay visualization. Built as a tool for relay discovery. NIP 65 Kind 10002 supported.
 
-View online here: https://relaynova.shakespeare.wtf
+View online here: <https://relaynova.shakespeare.wtf>
 
 ## About
 
