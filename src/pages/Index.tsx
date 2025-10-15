@@ -31,12 +31,8 @@ const Index = () => {
           </div>
         </div>
 
-
-
-        {/* Auto Pilot button at bottom right */}
-        <div className="absolute bottom-6 right-6 z-20">
-          <AutoPilotButton />
-        </div>
+        {/* Auto Pilot button - self-positioning */}
+        <AutoPilotButton />
 
         {/* 3D Earth Visualization */}
         <ThreeEarth ref={earthRef} relayLocations={relayLocationsData || []} />
