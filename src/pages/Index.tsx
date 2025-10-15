@@ -8,7 +8,7 @@ import { useRef } from 'react';
 const Index = () => {
   useSeoMeta({
     title: 'Relay Nova - Nostr Relay Visualization',
-    description: 'Explore Nostr relays around the world on an interactive 3D Earth visualization.',
+    description: 'Explore Nostr relays around the world on an interactive 3D Earth visualization with live radio streams.',
   });
 
   const { data: relayLocationsData, isLoading: isLoadingLocations } = useRelayLocations();
