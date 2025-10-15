@@ -22,7 +22,7 @@ const Index = () => {
       {/* Main content area */}
       <div className="relative min-h-screen">
         {/* Instructions overlay - hidden on mobile */}
-        <div className="absolute bottom-0 left-0 z-10 p-6 hidden sm:block">
+        <div className="absolute bottom-0 left-0 z-10 p-6 hidden sm:block animate-in fade-in slide-in-from-bottom-4 duration-1000">
           <div className="text-left text-white/70 text-sm">
             <p className="mb-2">🌍 Drag to rotate • 🔍 Scroll to zoom • ⚡ Click dots for relay info</p>
             <p className="text-xs opacity-60">
